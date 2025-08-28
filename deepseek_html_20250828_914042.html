@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Publicar no GitHub Pages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .steps {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background: #f5f7f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .step {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        code {
+            background: #2c3e50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        pre code {
+            padding: 0;
+            background: transparent;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .note {
+            background: #fff4e6;
+            border-left: 4px solid #ffa94d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #e6f7ff;
+            border-left: 4px solid #4dabf7;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .button:hover {
+            background: #4a6491;
+        }
+        
+        .button i {
+            margin-right: 8px;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code img {
+            max-width: 150px;
+            border: 5px solid white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-github"></i> Publicar no GitHub Pages</h1>
+            <p class="description">Guia completo para transformar seu repositório GitHub em uma aplicação web</p>
+        </header>
+        
+        <div class="content">
+            <div class="steps">
+                <div class="step">
+                    <h2><span class="step-number">1</span> Preparar seu Repositório</h2>
+                    <p>Certifique-se de que seu projeto está em um repositório público no GitHub. Seu arquivo principal deve se chamar <code>index.html</code> e estar na raiz do repositório.</p>
+                    <div class="note">
+                        <p><strong>Nota:</strong> Se estiver usando um framework como React ou Vue, você precisará fazer o build do projeto primeiro.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <h2><span class="step-number">2</span> Acessar as Configurações</h2>
+                    <p>No seu repositório GitHub, clique na aba <strong>"Settings"</strong> (Configurações).</p>
+                    <p>No menu lateral, clique em <strong>"Pages"</strong>.</p>
+                </div>
+                
+                <div class="step">
+                    <h2><span class="step-number">3</span> Configurar o GitHub Pages</h2>
+                    <p>Na seção "Build and deployment":</p>
+                    <ol>
+                        <li>Em <strong>"Source"</strong>, selecione <strong>"Deploy from a branch"</strong></li>
+                        <li>Em <strong>"Branch"</strong>, selecione a branch que contém seu código (geralmente <code>main</code> ou <code>master</code>)</li>
+                        <li>Selecione a pasta <strong>"/ (root)"</strong></li>
+                        <li>Clique em <strong>"Save"</strong></li>
+                    </ol>
+                </div>
+                
+                <div class="step">
+                    <h2><span class="step-number">4</span> Aguardar a Implantação</h2>
+                    <p>O GitHub agora irá implantar seu site. Isso geralmente leva 1-2 minutos.</p>
+                    <p>Você verá uma mensagem indicando que seu site foi publicado com um link para acessá-lo.</p>
+                    <div class="success">
+                        <p><strong>Sucesso!</strong> Seu site estará disponível em: <code>https://seuusuario.github.io/nome-do-repositorio/</code></p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <h2><span class="step-number">5</span> Acessar sua Aplicação</h2>
+                    <p>Uma vez implantado, você pode compartilhar o link com qualquer pessoa para acessar sua aplicação.</p>
+                    <p>Se precisar fazer alterações, basta atualizar o código no repositório e o GitHub Pages irá automaticamente reimplantar o site.</p>
+                </div>
+                
+                <a href="https://pages.github.com/" class="button" target="_blank"><i class="fas fa-external-link-alt"></i> Documentação Oficial</a>
+            </div>
+            
+            <div class="sidebar">
+                <h3><i class="fas fa-lightbulb"></i> Dicas Importantes</h3>
+                <ul>
+                    <li>Use caminhos relativos para assets (imagens, CSS, JS)</li>
+                    <li>O GitHub Pages é estático (não suporta PHP, MySQL, etc.)</li>
+                    <li>Para rotas, configure uma página 404 personalizada</li>
+                    <li>Há um limite de largura de banda (100GB/mês)</li>
+                    <li>Você pode usar um domínio personalizado</li>
+                </ul>
+                
+                <h3><i class="fas fa-link"></i> Links Úteis</h3>
+                <ul>
+                    <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+                    <li><a href="https://pages.github.com/" target="_blank">GitHub Pages</a></li>
+                    <li><a href="https://docs.github.com/pt/pages" target="_blank">Documentação</a></li>
+                </ul>
+                
+                <h3><i class="fas fa-mobile-alt"></i> Acesse via QR Code</h3>
+                <div class="qr-code">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://pages.github.com/" alt="QR Code">
+                    <p>Escaneie para acessar o GitHub Pages</p>
+                </div>
+                
+                <div class="note">
+                    <p><strong>Pro Tip:</strong> Para projetos mais complexos, considere usar Netlify ou Vercel, que oferecem mais recursos gratuitos.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Seu projeto no GitHub Pages - Agora acessível para todos!</p>
+            <p>© 2023 - Tutorial de Publicação GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionando year dinâmico no footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            document.querySelector('footer p:last-child').innerHTML = `© ${year} - Tutorial de Publicação GitHub Pages`;
+        });
+    </script>
+</body>
+</html>
